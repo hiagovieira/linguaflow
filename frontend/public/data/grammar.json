@@ -1,0 +1,581 @@
+{
+  "1": {
+    "groups": [
+      {
+        "title": "1.1 Write the short form (she’s / we aren’t, etc.)",
+        "questions": [
+          { "id": 1, "prompt": "she is ___", "answer": "she's" },
+          { "id": 2, "prompt": "they are ___", "answer": "they're" },
+          { "id": 3, "prompt": "it is not ___", "answer": "it isn't" },
+          { "id": 4, "prompt": "that is ___", "answer": "that's" },
+          { "id": 5, "prompt": "I am not ___", "answer": "I'm not" },
+          { "id": 6, "prompt": "you are not ___", "answer": "you aren't" }
+        ]
+      },
+      {
+        "title": "1.2 Write am, is, or are",
+        "questions": [
+          { "id": 101, "prompt": "The weather ___ nice today.", "answer": "is" },
+          { "id": 102, "prompt": "I ___ not rich.", "answer": "am" },
+          { "id": 103, "prompt": "This bag ___ heavy.", "answer": "is" },
+          { "id": 104, "prompt": "These bags ___ heavy.", "answer": "are" },
+          { "id": 105, "prompt": "Look! There ___ Carol.", "answer": "is" },
+          { "id": 106, "prompt": "My brother and I ___ good tennis players.", "answer": "are" },
+          { "id": 107, "prompt": "Amy ___ at home. Her children ___ at school.", "answer": "is / are" },
+          { "id": 108, "prompt": "I ___ a taxi driver. My sister ___ a nurse.", "answer": "am / is" }
+        ]
+      },
+      {
+        "title": "1.3 Complete the sentences",
+        "questions": [
+          { "id": 201, "prompt": "Steve is sick. ___ in bed.", "answer": "He's" },
+          { "id": 202, "prompt": "I'm not hungry, but ___ thirsty.", "answer": "I'm" },
+          { "id": 203, "prompt": "Mr. Thomas is a very old man. ___ 98.", "answer": "He's" },
+          { "id": 204, "prompt": "These chairs aren't beautiful, but ___ comfortable.", "answer": "they're" },
+          { "id": 205, "prompt": "The weather is nice today. ___ warm and sunny.", "answer": "It's" },
+          { "id": 206, "prompt": "\"___ late.\" \"No, I'm not. I'm early!\"", "answer": "You're" },
+          { "id": 207, "prompt": "Catherine isn't at home. ___ at work.", "answer": "She's" },
+          { "id": 208, "prompt": "\"___ your coat.\" \"Oh, thank you very much.\"", "answer": "Here's" }
+        ]
+      },
+      {
+        "title": "1.4 Look at Lisa's sentences in 1A. Now write sentences about yourself",
+        "questions": [
+          { "id": 301, "prompt": "(name?) My ___", "answer": "My name is John." },
+          { "id": 302, "prompt": "(from?) I ___", "answer": "I am from Brazil." },
+          { "id": 303, "prompt": "(age?) I ___", "answer": "I am 25." },
+          { "id": 304, "prompt": "(job?) I ___", "answer": "I am a student." },
+          { "id": 305, "prompt": "(favorite color?) My ___", "answer": "My favorite color is blue." },
+          { "id": 306, "prompt": "(interested in?) I ___", "answer": "I am interested in music." }
+        ]
+      },
+      {
+        "title": "1.5 Write sentences for the pictures",
+        "questions": [
+          { "id": 401, "prompt": "1. ___", "answer": "She's thirsty." },
+          { "id": 402, "prompt": "2. ___", "answer": "They are cold." },
+          { "id": 403, "prompt": "3. ___", "answer": "He is hot." },
+          { "id": 404, "prompt": "4. ___", "answer": "He is afraid." },
+          { "id": 405, "prompt": "5. ___", "answer": "They are hungry." },
+          { "id": 406, "prompt": "6. ___", "answer": "She is angry." }
+        ]
+      },
+      {
+        "title": "1.6 Write true sentences (is/isn't or are/aren't)",
+        "questions": [
+          { "id": 501, "prompt": "(it / hot today) ___", "answer": "It is hot today." },
+          { "id": 502, "prompt": "(it / windy today) ___", "answer": "It is windy today." },
+          { "id": 503, "prompt": "(my hands / cold) ___", "answer": "My hands are cold." },
+          { "id": 504, "prompt": "(Brazil / a very big country) ___", "answer": "Brazil is a very big country." },
+          { "id": 505, "prompt": "(diamonds / cheap) ___", "answer": "Diamonds aren't cheap." },
+          { "id": 506, "prompt": "(Toronto / in the United States) ___", "answer": "Toronto isn't in the United States." },
+          { "id": 507, "prompt": "(tired) I ___", "answer": "I am tired." },
+          { "id": 508, "prompt": "(hungry) I ___", "answer": "I am hungry." },
+          { "id": 509, "prompt": "(a good swimmer) I ___", "answer": "I am a good swimmer." },
+          { "id": 510, "prompt": "(interested in politics) I ___", "answer": "I am interested in politics." }
+        ]
+      }
+    ]
+},
+   "2": {
+    "groups": [
+      {
+        "title": "2.1 Find the right answers for the questions",
+        "questions": [
+          { "id": 1, "prompt": "Where's the camera? ___", "answer": "In your bag." },
+          { "id": 2, "prompt": "Is your car blue? ___", "answer": "No, it's black." },
+          { "id": 3, "prompt": "Is Linda from London? ___", "answer": "No, she's American." },
+          { "id": 4, "prompt": "Am I late? ___", "answer": "No, you're not." },
+          { "id": 5, "prompt": "Where's Ann from? ___", "answer": "Toronto." },
+          { "id": 6, "prompt": "What color is your bag? ___", "answer": "Black." },
+          { "id": 7, "prompt": "Are you hungry? ___", "answer": "Yes, I am." },
+          { "id": 8, "prompt": "How is George? ___", "answer": "Fine." },
+          { "id": 9, "prompt": "Who's that woman? ___", "answer": "My sister." }
+        ]
+      },
+      {
+        "title": "2.2 Make questions with these words",
+        "questions": [
+          { "id": 101, "prompt": "(is / at home / your mother) ___ ?", "answer": "Is your mother at home?" },
+          { "id": 102, "prompt": "(your parents / are / how) ___ ?", "answer": "How are your parents?" },
+          { "id": 103, "prompt": "(interesting / is / your job) ___ ?", "answer": "Is your job interesting?" },
+          { "id": 104, "prompt": "(the stores / are / open today) ___ ?", "answer": "Are the stores open today?" },
+          { "id": 105, "prompt": "(from / where / you / are) ___ ?", "answer": "Where are you from?" },
+          { "id": 106, "prompt": "(interested in sports / you / are) ___ ?", "answer": "Are you interested in sports?" },
+          { "id": 107, "prompt": "(is / near here / the post office) ___ ?", "answer": "Is the post office near here?" },
+          { "id": 108, "prompt": "(at school / are / your children) ___ ?", "answer": "Are your children at school?" },
+          { "id": 109, "prompt": "(you / are / late / why) ___ ?", "answer": "Why are you late?" }
+        ]
+      },
+      {
+        "title": "2.3 Complete the questions",
+        "questions": [
+          { "id": 201, "prompt": "___ are your children?", "answer": "How" },
+          { "id": 202, "prompt": "___ the bus stop?", "answer": "Where is" },
+          { "id": 203, "prompt": "___ your children?", "answer": "How are" },
+          { "id": 204, "prompt": "___ these oranges?", "answer": "How much are" },
+          { "id": 205, "prompt": "___ your favorite sport?", "answer": "What is" },
+          { "id": 206, "prompt": "___ the man in this photograph?", "answer": "Who is" },
+          { "id": 207, "prompt": "___ your new shoes?", "answer": "How are" }
+        ]
+      },
+      {
+        "title": "2.4 Write the questions",
+        "questions": [
+          { "id": 301, "prompt": "(name) ___ ?", "answer": "What's your name?" },
+          { "id": 302, "prompt": "(Australian) ___ ?", "answer": "Are you Australian?" },
+          { "id": 303, "prompt": "(how old) ___ ?", "answer": "How old are you?" },
+          { "id": 304, "prompt": "(a teacher) ___ ?", "answer": "Are you a teacher?" },
+          { "id": 305, "prompt": "(married) ___ ?", "answer": "Are you married?" },
+          { "id": 306, "prompt": "(wife a lawyer) ___ ?", "answer": "Is your wife a lawyer?" },
+          { "id": 307, "prompt": "(from) ___ ?", "answer": "Where are you from?" },
+          { "id": 308, "prompt": "(her name) ___ ?", "answer": "What is her name?" },
+          { "id": 309, "prompt": "(how old) ___ ?", "answer": "How old is she?" }
+        ]
+      },
+      {
+        "title": "2.5 Write short answers",
+        "questions": [
+          { "id": 401, "prompt": "Are you married? ___", "answer": "No, I'm not." },
+          { "id": 402, "prompt": "Are you thirsty? ___", "answer": "Yes, I am." },
+          { "id": 403, "prompt": "Is it cold today? ___", "answer": "Yes, it is." },
+          { "id": 404, "prompt": "Are your hands cold? ___", "answer": "Yes, they are." },
+          { "id": 405, "prompt": "Is it dark now? ___", "answer": "Yes, it is." },
+          { "id": 406, "prompt": "Are you a teacher? ___", "answer": "No, I'm not." }
+        ]
+      }
+    ]
+
+},
+  "3": {
+    "groups": [
+      {
+        "title": "3.1 What are these people doing?",
+        "questions": [
+          { "id": 1, "prompt": "She's ___ an apple.", "answer": "eating" },
+          { "id": 2, "prompt": "He ___ for a bus.", "answer": "is waiting" },
+          { "id": 3, "prompt": "They ___ soccer.", "answer": "are playing" },
+          { "id": 4, "prompt": "She ___ on the floor.", "answer": "is lying" },
+          { "id": 5, "prompt": "They ___ breakfast.", "answer": "are having" },
+          { "id": 6, "prompt": "She ___ at a table.", "answer": "is sitting" }
+        ]
+      },
+      {
+        "title": "3.2 Complete the sentences",
+        "questions": [
+          { "id": 101, "prompt": "Please be quiet. I ___ .", "answer": "am working" },
+          { "id": 102, "prompt": "\"Where's John?\" \"He's in the kitchen. He ___ breakfast.\"","answer": "is cooking" },
+          { "id": 103, "prompt": "\"You ___ on my foot.\" \"Oh, I'm sorry.\"","answer": "are standing" },
+          { "id": 104, "prompt": "Look! Somebody ___ in the river.", "answer": "is swimming" },
+          { "id": 105, "prompt": "We're here on vacation. We ___ at a hotel on the beach.", "answer": "are staying" },
+          { "id": 106, "prompt": "\"Where's Sue?\" \"She ___ a shower.\"","answer": "is taking" },
+          { "id": 107, "prompt": "They ___ a new hotel downtown.", "answer": "are building" },
+          { "id": 108, "prompt": "I ___ now. Good-bye.", "answer": "am leaving" }
+        ]
+      },
+      {
+        "title": "3.3 Look at the picture. Write sentences about Jane",
+        "questions": [
+          { "id": 201, "prompt": "(have dinner) ___", "answer": "Jane isn't having dinner." },
+          { "id": 202, "prompt": "(watch television) ___", "answer": "She's watching television." },
+          { "id": 203, "prompt": "(sit on the floor) ___", "answer": "She isn't sitting on the floor." },
+          { "id": 204, "prompt": "(read a book) ___", "answer": "She isn't reading a book." },
+          { "id": 205, "prompt": "(play the piano) ___", "answer": "She isn't playing the piano." },
+          { "id": 206, "prompt": "(laugh) ___", "answer": "She isn't laughing." },
+          { "id": 207, "prompt": "(wear a hat) ___", "answer": "She isn't wearing a hat." },
+          { "id": 208, "prompt": "(write a letter) ___", "answer": "She is writing a letter." }
+        ]
+      },
+      {
+        "title": "3.4 What's happening now? Write true sentences",
+        "questions": [
+          { "id": 301, "prompt": "(I / wash / my hair) ___", "answer": "I am not washing my hair." },
+          { "id": 302, "prompt": "(it / snow) ___", "answer": "It is snowing." },
+          { "id": 303, "prompt": "(I / sit / on a chair) ___", "answer": "I am sitting on a chair." },
+          { "id": 304, "prompt": "(I / eat) ___", "answer": "I am not eating." },
+          { "id": 305, "prompt": "(it / rain) ___", "answer": "It is not raining." },
+          { "id": 306, "prompt": "(I / study / English) ___", "answer": "I am studying English." },
+          { "id": 307, "prompt": "(I / listen / to music) ___", "answer": "I am listening to music." },
+          { "id": 308, "prompt": "(the sun / shine) ___", "answer": "The sun is shining." },
+          { "id": 309, "prompt": "(I / wear / shoes) ___", "answer": "I am wearing shoes." },
+          { "id": 310, "prompt": "(I / read / a newspaper) ___", "answer": "I am not reading a newspaper." }
+        ]
+      }
+    ]
+  },  
+  "4": {
+    "groups": [
+      {
+        "title": "4.1 Look at the pictures and write the questions",
+        "questions": [
+          { "id": 1, "prompt": "1. ___ ?", "answer": "What is he doing?" },
+          { "id": 2, "prompt": "2. ___ ?", "answer": "What are they doing?" },
+          { "id": 3, "prompt": "3. ___ ?", "answer": "What is she doing?" }
+        ]
+      },
+      {
+        "title": "4.2 Look at the pictures and complete the questions",
+        "questions": [
+          { "id": 101, "prompt": "1. ___ he ___ ?", "answer": "Is he crying?" },
+          { "id": 102, "prompt": "2. ___ they ___ ?", "answer": "Are they eating?" },
+          { "id": 103, "prompt": "3. ___ she ___ ?", "answer": "Is she reading?" },
+          { "id": 104, "prompt": "4. ___ he ___ ?", "answer": "Is he laughing?" },
+          { "id": 105, "prompt": "5. ___ they ___ ?", "answer": "Are they looking at something?" },
+          { "id": 106, "prompt": "6. ___ she ___ ?", "answer": "Is she going?" }
+        ]
+      },
+      {
+        "title": "4.3 Make questions with these words",
+        "questions": [
+          { "id": 201, "prompt": "(is / working / Paul / today) ___ ?", "answer": "Is Paul working today?" },
+          { "id": 202, "prompt": "(what / the children / are / doing) ___ ?", "answer": "What are the children doing?" },
+          { "id": 203, "prompt": "(you / are / listening / to me) ___ ?", "answer": "Are you listening to me?" },
+          { "id": 204, "prompt": "(where / your friends / are / going) ___ ?", "answer": "Where are your friends going?" },
+          { "id": 205, "prompt": "(are / watching / your parents / television) ___ ?", "answer": "Are your parents watching television?" },
+          { "id": 206, "prompt": "(what / Jessica / is / cooking) ___ ?", "answer": "What is Jessica cooking?" },
+          { "id": 207, "prompt": "(why / you / are / looking / at me) ___ ?", "answer": "Why are you looking at me?" },
+          { "id": 208, "prompt": "(is / coming / the bus) ___ ?", "answer": "Is the bus coming?" }
+        ]
+      },
+      {
+        "title": "4.4 Write short answers",
+        "questions": [
+          { "id": 301, "prompt": "Are you watching TV? ___", "answer": "No, I'm not." },
+          { "id": 302, "prompt": "Are you wearing a watch? ___", "answer": "Yes, I am." },
+          { "id": 303, "prompt": "Are you eating something? ___", "answer": "No, I'm not." },
+          { "id": 304, "prompt": "Is it raining? ___", "answer": "No, it isn't." },
+          { "id": 305, "prompt": "Are you sitting on the floor? ___", "answer": "No, I'm not." },
+          { "id": 306, "prompt": "Are you feeling all right? ___", "answer": "Yes, I am." }
+        ]
+      }
+    ]
+  },
+  "5": {
+    "groups": [
+      {
+        "title": "5.1 Write these verbs with -s or -es",
+        "questions": [
+          { "id": 1, "prompt": "(read) she ___", "answer": "reads" },
+          { "id": 2, "prompt": "(think) he ___", "answer": "thinks" },
+          { "id": 3, "prompt": "(fly) it ___", "answer": "flies" },
+          { "id": 4, "prompt": "(dance) he ___", "answer": "dances" },
+          { "id": 5, "prompt": "(have) she ___", "answer": "has" },
+          { "id": 6, "prompt": "(finish) it ___", "answer": "finishes" }
+        ]
+      },
+      {
+        "title": "5.2 Complete the sentences about the people in the pictures",
+        "questions": [
+          { "id": 101, "prompt": "He ___ the piano.", "answer": "plays" },
+          { "id": 102, "prompt": "They ___ in a very big house.", "answer": "live" },
+          { "id": 103, "prompt": "She ___ a lot of fruit.", "answer": "eats" },
+          { "id": 104, "prompt": "He ___ tennis.", "answer": "plays" },
+          { "id": 105, "prompt": "She ___ to the movies a lot.", "answer": "goes" },
+          { "id": 106, "prompt": "He ___ seven hours a night.", "answer": "sleeps" }
+        ]
+      },
+      {
+        "title": "5.3 Complete the sentences",
+        "questions": [
+          { "id": 201, "prompt": "Maria ___ four languages.", "answer": "speaks" },
+          { "id": 202, "prompt": "Banks usually ___ at 9:00 in the morning.", "answer": "open" },
+          { "id": 203, "prompt": "The art museum ___ at 5:00 in the afternoon.", "answer": "closes" },
+          { "id": 204, "prompt": "Tina is a teacher. She ___ math to young children.", "answer": "teaches" },
+          { "id": 205, "prompt": "My job is very interesting. I ___ a lot of people.", "answer": "meet" },
+          { "id": 206, "prompt": "Peter's car is always dirty. He never ___ it.", "answer": "washes" },
+          { "id": 207, "prompt": "Food is expensive. It ___ a lot of money.", "answer": "costs" },
+          { "id": 208, "prompt": "Shoes are expensive. They ___ a lot of money.", "answer": "cost" },
+          { "id": 209, "prompt": "Water ___ at 100 degrees Celsius.", "answer": "boils" },
+          { "id": 210, "prompt": "Julia and I are good friends. I ___ her, and she ___ me.", "answer": "like / likes" }
+        ]
+      },
+      {
+        "title": "5.4 Write sentences from these words",
+        "questions": [
+          { "id": 301, "prompt": "(always / early / Sue / arrive) ___", "answer": "Sue always arrives early." },
+          { "id": 302, "prompt": "(to the movies / never / I / go) ___", "answer": "I never go to the movies." },
+          { "id": 303, "prompt": "(work / Martina / hard / always) ___", "answer": "Martina always works hard." },
+          { "id": 304, "prompt": "(like / chocolate / children / usually) ___", "answer": "Children usually like chocolate." },
+          { "id": 305, "prompt": "(Julia / parties / enjoy / always) ___", "answer": "Julia always enjoys parties." },
+          { "id": 306, "prompt": "(often / people's names / I / forget) ___", "answer": "I often forget people's names." },
+          { "id": 307, "prompt": "(television / Tim / watch / never) ___", "answer": "Tim never watches television." },
+          { "id": 308, "prompt": "(usually / dinner / we / have / at 6:30) ___", "answer": "We usually have dinner at 6:30." },
+          { "id": 309, "prompt": "(Jenny / always / nice clothes / wear) ___", "answer": "Jenny always wears nice clothes." }
+        ]
+      },
+      {
+        "title": "5.5 Write sentences about yourself",
+        "questions": [
+          { "id": 401, "prompt": "(watch TV in the evening) ___", "answer": "I usually watch TV in the evening." },
+          { "id": 402, "prompt": "(read in bed) ___", "answer": "I sometimes read in bed." },
+          { "id": 403, "prompt": "(get up before 7:00) ___", "answer": "I usually get up before 7:00." },
+          { "id": 404, "prompt": "(go to work/school by bus) ___", "answer": "I go to work by bus." },
+          { "id": 405, "prompt": "(drink coffee in the morning) ___", "answer": "I always drink coffee in the morning." }
+        ]
+      }
+    ]
+  },  
+  "6": {
+    "groups": [
+      {
+        "title": "6.1 Write the negative.",
+        "questions": [
+          { "id": 1, "prompt": "I play the piano very well.", "answer": "I don't play the piano very well." },
+          { "id": 2, "prompt": "Jane plays the piano very well.", "answer": "Jane doesn't play the piano very well." },
+          { "id": 3, "prompt": "They know my phone number.", "answer": "They don't know my phone number." },
+          { "id": 4, "prompt": "We work very hard.", "answer": "We don't work very hard." },
+          { "id": 5, "prompt": "Mike has a car.", "answer": "Mike doesn't have a car." },
+          { "id": 6, "prompt": "You do the same thing every day.", "answer": "You don't do the same thing every day." }
+        ]
+      },
+      {
+        "title": "6.2 Study the information and write sentences with like.",
+        "questions": [
+          { "id": 101, "prompt": "Bill and Rose / classical music", "answer": "Bill and Rose like classical music." },
+          { "id": 102, "prompt": "Carol / classical music", "answer": "Carol doesn't like classical music." },
+          { "id": 103, "prompt": "You / classical music", "answer": "I like classical music." },
+          { "id": 104, "prompt": "Bill and Rose / boxing", "answer": "Bill and Rose don't like boxing." },
+          { "id": 105, "prompt": "Carol / boxing", "answer": "Carol likes boxing." },
+          { "id": 106, "prompt": "You / boxing", "answer": "I don't like boxing." }
+        ]
+      },
+      {
+        "title": "6.3 Write about yourself. Use: I never... / I ... a lot / I don't ... very often.",
+        "questions": [
+          { "id": 201, "prompt": "(watch TV)", "answer": "I don't watch TV very often." },
+          { "id": 202, "prompt": "(go to the theater)", "answer": "I never go to the theater." },
+          { "id": 203, "prompt": "(ride a bicycle)", "answer": "I ride a bicycle a lot." },
+          { "id": 204, "prompt": "(eat in restaurants)", "answer": "I sometimes eat in restaurants." },
+          { "id": 205, "prompt": "(travel by train)", "answer": "I don't travel by train very often." }
+        ]
+      },
+      {
+        "title": "6.4 Complete the sentences. All of them are negative. Use don't/doesn't + these verbs: cost, go, know, read, see, use, wear.",
+        "questions": [
+          { "id": 301, "prompt": "I buy a newspaper every day, but sometimes I ___ it.", "answer": "don't read" },
+          { "id": 302, "prompt": "Paul has a car, but he ___ it very often.", "answer": "doesn't use" },
+          { "id": 303, "prompt": "Paul and his friends like movies, but they ___ to the movie theater very often.", "answer": "don't go" },
+          { "id": 304, "prompt": "Amanda is married, but she ___ a ring.", "answer": "doesn't wear" },
+          { "id": 305, "prompt": "I ___ much about politics.", "answer": "don't know" },
+          { "id": 306, "prompt": "The Regent Hotel isn't expensive. It ___ much to stay there.", "answer": "doesn't cost" },
+          { "id": 307, "prompt": "Brian lives near us, but we ___ him very often.", "answer": "don't see" }
+        ]
+      },
+      {
+        "title": "6.5 Put the verb into the correct form",
+        "questions": [
+          { "id": 401, "prompt": "Margaret ___ four languages. (speak)", "answer": "speaks" },
+          { "id": 402, "prompt": "I ___ my job. It's very boring. (like)", "answer": "don't like" },
+          { "id": 403, "prompt": "Where's Martin? I'm sorry, I ___ . (know)", "answer": "don't know" },
+          { "id": 404, "prompt": "Sue is a very quiet person. She ___ very much. (talk)", "answer": "doesn't talk" },
+          { "id": 405, "prompt": "Andy ___ a lot of coffee. (drink)", "answer": "drinks" },
+          { "id": 406, "prompt": "It's not true! I ___ it! (believe)", "answer": "don't believe" },
+          { "id": 407, "prompt": "That's a very beautiful picture. I ___ it a lot. (like)", "answer": "like" },
+          { "id": 408, "prompt": "Mark is a vegetarian. He ___ meat. (eat)", "answer": "doesn't eat" }
+        ]
+      }
+    ]
+  },  
+  "7": {
+    "groups": [
+      {
+        "title": "7.1 Write questions with Do / Does",
+        "questions": [
+          { "id": 1, "prompt": "I like chocolate. How about you?", "answer": "Do you like chocolate?" },
+          { "id": 2, "prompt": "I play tennis. How about you?", "answer": "Do you play tennis?" },
+          { "id": 3, "prompt": "You live near here. How about Lucy?", "answer": "Does Lucy live near here?" },
+          { "id": 4, "prompt": "Tom plays tennis. How about his friends?", "answer": "Do his friends play tennis?" },
+          { "id": 5, "prompt": "You speak English. How about your brother?", "answer": "Does your brother speak English?" },
+          { "id": 6, "prompt": "I jog every morning. How about you?", "answer": "Do you jog every morning?" },
+          { "id": 7, "prompt": "Sue often travels on business. How about Paul?", "answer": "Does Paul often travel on business?" },
+          { "id": 8, "prompt": "I want to be famous. How about you?", "answer": "Do you want to be famous?" },
+          { "id": 9, "prompt": "You work hard. How about Anna?", "answer": "Does Anna work hard?" }
+        ]
+      },
+      {
+        "title": "7.2 Make questions from these words",
+        "questions": [
+          { "id": 101, "prompt": "(where / live / your parents)", "answer": "Where do your parents live?" },
+          { "id": 102, "prompt": "(you / early / always / get up)", "answer": "Do you always get up early?" },
+          { "id": 103, "prompt": "(how often / TV / you / watch)", "answer": "How often do you watch TV?" },
+          { "id": 104, "prompt": "(you / want / what / for dinner)", "answer": "What do you want for dinner?" },
+          { "id": 105, "prompt": "(like / you / football)", "answer": "Do you like football?" },
+          { "id": 106, "prompt": "(your brother / like / football)", "answer": "Does your brother like football?" },
+          { "id": 107, "prompt": "(what / you / do / in your free time)", "answer": "What do you do in your free time?" },
+          { "id": 108, "prompt": "(your sister / work / where)", "answer": "Where does your sister work?" },
+          { "id": 109, "prompt": "(to the movies / ever / you / go)", "answer": "Do you ever go to the movies?" },
+          { "id": 110, "prompt": "(what / mean / this word)", "answer": "What does this word mean?" },
+          { "id": 111, "prompt": "(often / snow / it / here)", "answer": "Does it often snow here?" },
+          { "id": 112, "prompt": "(go / usually / to bed / what time / you)", "answer": "What time do you usually go to bed?" }
+        ]
+      },
+      {
+        "title": "7.3 Complete the questions",
+        "questions": [
+          { "id": 201, "prompt": "What ___ you do?", "answer": "do" },
+          { "id": 202, "prompt": "___ you enjoy it?", "answer": "Do" },
+          { "id": 203, "prompt": "What time ___ you start in the morning?", "answer": "do" },
+          { "id": 204, "prompt": "___ you work on Saturdays?", "answer": "Do" },
+          { "id": 205, "prompt": "How ___ you go to work?", "answer": "do" },
+          { "id": 206, "prompt": "What ___ your husband do?", "answer": "does" },
+          { "id": 207, "prompt": "What ___ he teach?", "answer": "does" },
+          { "id": 208, "prompt": "___ he like his job?", "answer": "Does" }
+        ]
+      },
+      {
+        "title": "7.4 Write short answers",
+        "questions": [
+          { "id": 301, "prompt": "Do you watch TV a lot?", "answer": "Yes, I do." },
+          { "id": 302, "prompt": "Do you live in a big city?", "answer": "Yes, I do." },
+          { "id": 303, "prompt": "Do you ever ride a bicycle?", "answer": "Yes, I do." },
+          { "id": 304, "prompt": "Does it rain a lot where you live?", "answer": "No, it doesn't." },
+          { "id": 305, "prompt": "Do you play the piano?", "answer": "No, I don't." }
+        ]
+      }
+    ]
+  },
+  "8": {
+    "groups": [
+      {
+        "title": "8.1 Answer the questions about the pictures",
+        "questions": [
+          { "id": 1, "prompt": "Does he take photographs?", "answer": "Yes, he does." },
+          { "id": 2, "prompt": "Is he taking a photograph?", "answer": "Yes, he is." },
+          { "id": 3, "prompt": "What is he doing?", "answer": "He is taking a photograph." },
+          { "id": 4, "prompt": "Is she driving a bus?", "answer": "No, she isn't." },
+          { "id": 5, "prompt": "Does she drive a bus?", "answer": "Yes, she does." },
+          { "id": 6, "prompt": "What is she doing?", "answer": "She is driving a car." },
+          { "id": 7, "prompt": "Does he wash windows?", "answer": "Yes, he does." },
+          { "id": 8, "prompt": "Is he washing a window?", "answer": "Yes, he is." },
+          { "id": 9, "prompt": "What is he doing?", "answer": "He is washing a window." }
+        ]
+      },
+      {
+        "title": "8.2 Complete the sentences",
+        "questions": [
+          { "id": 101, "prompt": "Excuse me, ___ you speak English?", "answer": "do" },
+          { "id": 102, "prompt": "Where's Kate? I ___ know.", "answer": "don't" },
+          { "id": 103, "prompt": "What's so funny? Why ___ you laughing?", "answer": "are" },
+          { "id": 104, "prompt": "What ___ your sister do?", "answer": "does" },
+          { "id": 105, "prompt": "It ___ raining.", "answer": "is" },
+          { "id": 106, "prompt": "Where ___ you come from?", "answer": "do" },
+          { "id": 107, "prompt": "How much ___ it cost to send a letter to Canada?", "answer": "does" },
+          { "id": 108, "prompt": "Steve is a good tennis player, but he ___ play very often.", "answer": "doesn't" }
+        ]
+      },
+      {
+        "title": "8.3 Put the verb in the correct form (present continuous or simple present)",
+        "questions": [
+          { "id": 201, "prompt": "Excuse me, ___ you speak English? (you / speak)", "answer": "do you speak" },
+          { "id": 202, "prompt": "Where's Tom? He ___ a shower. (he / take)", "answer": "is taking" },
+          { "id": 203, "prompt": "I ___ television very often. (I / not / watch)", "answer": "don't watch" },
+          { "id": 204, "prompt": "Listen! Somebody ___ . (sing)", "answer": "is singing" },
+          { "id": 205, "prompt": "Sandra is tired. ___ she want to go home now? (she / want)", "answer": "Does she want" },
+          { "id": 206, "prompt": "How often ___ you read a newspaper? (you / read)", "answer": "do you read" },
+          { "id": 207, "prompt": "Excuse me, but ___ I sit in my seat? (I / sit)", "answer": "can I sit" },
+          { "id": 208, "prompt": "I'm sorry, I ___ . (I / not / understand)", "answer": "don't understand" },
+          { "id": 209, "prompt": "It's late. ___ we go home now? (we / go)", "answer": "shall we go" }
+        ]
+      }
+    ]
+  },
+  
+  "9": {
+    "groups": [
+      {
+        "title": "9.1 Write the short form with got (we've got / he hasn't got, etc.)",
+        "questions": [
+          { "id": 1, "prompt": "we have got ___", "answer": "we've got" },
+          { "id": 2, "prompt": "he has got ___", "answer": "he's got" },
+          { "id": 3, "prompt": "they have got ___", "answer": "they've got" },
+          { "id": 4, "prompt": "she has not got ___", "answer": "she hasn't got" },
+          { "id": 5, "prompt": "it has got ___", "answer": "it's got" },
+          { "id": 6, "prompt": "I have not got ___", "answer": "I haven't got" }
+        ]
+      },
+      {
+        "title": "9.2 Read the questions and answers. Then write sentences about Mark",
+        "questions": [
+          { "id": 101, "prompt": "He ___ a car.", "answer": "has got a car" },
+          { "id": 102, "prompt": "He ___ a computer.", "answer": "hasn't got a computer" },
+          { "id": 103, "prompt": "He ___ a dog.", "answer": "has got a dog" },
+          { "id": 104, "prompt": "He ___ a cell phone.", "answer": "has got a cell phone" },
+          { "id": 105, "prompt": "He ___ a watch.", "answer": "hasn't got a watch" },
+          { "id": 106, "prompt": "He ___ two brothers and a sister.", "answer": "has got two brothers and a sister" }
+        ]
+      },
+      {
+        "title": "9.3 Write these sentences with have/has (got)",
+        "questions": [
+          { "id": 201, "prompt": "They have got two children.", "answer": "They have two children." },
+          { "id": 202, "prompt": "She hasn't got a key.", "answer": "She doesn't have a key." },
+          { "id": 203, "prompt": "He has got a new job.", "answer": "He has a new job." },
+          { "id": 204, "prompt": "They haven't got much money.", "answer": "They don't have much money." },
+          { "id": 205, "prompt": "Have you got an umbrella?", "answer": "Do you have an umbrella?" }
+        ]
+      },
+      {
+        "title": "9.4 Complete the sentences",
+        "questions": [
+          { "id": 301, "prompt": "Sarah hasn't ___ a car.", "answer": "got" },
+          { "id": 302, "prompt": "They like animals. They ___ three dogs and two cats.", "answer": "have" },
+          { "id": 303, "prompt": "Charles isn't happy. He ___ a lot of problems.", "answer": "has" },
+          { "id": 304, "prompt": "They don't read much. They ___ many books.", "answer": "don't have" }
+        ]
+      },
+      {
+        "title": "9.5 Complete the sentences with have/has",
+        "questions": [
+          { "id": 401, "prompt": "I'm not feeling well. I ___ a headache.", "answer": "have" },
+          { "id": 402, "prompt": "It's a nice house, but it ___ a big yard.", "answer": "doesn't have" },
+          { "id": 403, "prompt": "Most cars ___ four wheels.", "answer": "have" },
+          { "id": 404, "prompt": "Everybody likes Tom. He ___ a lot of friends.", "answer": "has" }
+        ]
+      }
+    ]
+  },
+  "10": {
+    "groups": [
+      {
+        "title": "10.1 Where were these people at 3:00 yesterday afternoon?",
+        "questions": [
+          { "id": 1, "prompt": "Gary ___", "answer": "was at work." },
+          { "id": 2, "prompt": "Jack and Kate ___", "answer": "were at the supermarket." },
+          { "id": 3, "prompt": "Sue ___", "answer": "was at home." },
+          { "id": 4, "prompt": "Mr. and Mrs. Hall ___", "answer": "were in a restaurant." },
+          { "id": 5, "prompt": "Ben ___", "answer": "was in his car." }
+        ]
+      },
+      {
+        "title": "10.2 Write am/is/are or was/were",
+        "questions": [
+          { "id": 101, "prompt": "Last year she ___ 22.", "answer": "was" },
+          { "id": 102, "prompt": "Today the weather ___ nice.", "answer": "is" },
+          { "id": 103, "prompt": "I ___ hungry.", "answer": "am" },
+          { "id": 104, "prompt": "I feel fine this morning but I ___ tired last night.", "answer": "was" },
+          { "id": 105, "prompt": "Where ___ you at 11:00 last Friday?", "answer": "were" }
+        ]
+      },
+      {
+        "title": "10.3 Write was/were or wasn't/weren't",
+        "questions": [
+          { "id": 201, "prompt": "We ___ happy with the hotel.", "answer": "weren't" },
+          { "id": 202, "prompt": "Mark ___ at work last week.", "answer": "wasn't" },
+          { "id": 203, "prompt": "Yesterday ___ a holiday.", "answer": "was" },
+          { "id": 204, "prompt": "___ Kate and Bill at the party?", "answer": "Were" }
+        ]
+      },
+      {
+        "title": "10.4 Write questions with was/were",
+        "questions": [
+          { "id": 301, "prompt": "(late / you / this morning / why)", "answer": "Why were you late this morning?" },
+          { "id": 302, "prompt": "(difficult / your exam)", "answer": "Was your exam difficult?" },
+          { "id": 303, "prompt": "(where / Sue and Chris / last week)", "answer": "Where were Sue and Chris last week?" },
+          { "id": 304, "prompt": "(how much / your new camera)", "answer": "How much was your new camera?" }
+        ]
+      }
+    ]
+  }
+
+
+}
