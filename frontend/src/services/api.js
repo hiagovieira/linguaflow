@@ -147,6 +147,11 @@ export function createChatSocket(userId) {
   return new WebSocket(buildWebSocketUrl(`/ws/${userId}`))
 }
 
+export function createCallSocket(roomId, userId) {
+  const encodedRoomId = encodeURIComponent(roomId)
+  return new WebSocket(buildWebSocketUrl(`/ws/call/${encodedRoomId}/${userId}`))
+}
+
 export function getUserFromToken() {
   const token = localStorage.getItem("token")
 

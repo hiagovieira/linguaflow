@@ -126,22 +126,26 @@ function Chat({ userId }) {
 
         if (data.type === "call") {
           const accept = window.confirm("Chamada recebida. Aceitar?")
+          const roomId = String(data.room || "")
 
           if (socket.readyState === WebSocket.OPEN) {
             socket.send(JSON.stringify({
               type: "call-response",
               to: data.from,
-              accepted: accept
+              accepted: accept,
+              room: roomId
             }))
           }
 
-          if (accept) {
-            openCallTarget(`/call?user=${data.from}&mode=callee&self=${userId}`)
+          if (accept && roomId) {
+            openCallTarget(`/call?user=${data.from}&mode=callee&self=${userId}&room=${encodeURIComponent(roomId)}`)
           }
         }
 
         if (data.type === "call-response") {
-          const requestedUserId = outgoingCallRef.current
+          const outgoingCall = outgoingCallRef.current
+          const requestedUserId = outgoingCall?.userId
+          const requestedRoomId = outgoingCall?.roomId
 
           if (!requestedUserId || Number(data.from) !== Number(requestedUserId)) {
             return
@@ -149,7 +153,14 @@ function Chat({ userId }) {
 
           if (data.accepted) {
             outgoingCallRef.current = null
-            openCallTarget(`/call?user=${data.from}&mode=caller&self=${userId}`)
+            const roomId = String(data.room || requestedRoomId || "")
+
+            if (!roomId) {
+              window.alert("A chamada foi aceita, mas a sala nao foi criada corretamente.")
+              return
+            }
+
+            openCallTarget(`/call?user=${data.from}&mode=caller&self=${userId}&room=${encodeURIComponent(roomId)}`)
             return
           }
 
@@ -292,10 +303,16 @@ function Chat({ userId }) {
       }
     }
 
-    outgoingCallRef.current = selectedUser.id
+    const roomId = buildCallRoomId(userId, selectedUser.id)
+
+    outgoingCallRef.current = {
+      userId: selectedUser.id,
+      roomId
+    }
     socket.send(JSON.stringify({
       type: "call",
-      to: selectedUser.id
+      to: selectedUser.id,
+      room: roomId
     }))
   }
 
@@ -514,6 +531,14 @@ function normalizeOnlineUsers(values) {
   return values
     .map(value => Number(value))
     .filter(value => Number.isFinite(value))
+}
+
+function buildCallRoomId(userId, targetUserId) {
+  const participants = [Number(userId), Number(targetUserId)]
+    .filter(value => Number.isFinite(value))
+    .sort((left, right) => left - right)
+
+  return `call-${participants.join("-")}-${Date.now()}`
 }
 
 const styles = {

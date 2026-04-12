@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinguaFlow Call Video</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Call Video</p>
+          <h1>Sala simples para chamadas de video</h1>
+          <p class="hero-text">
+            Esta versao reaproveita a mesma integracao TURN do backend remoto,
+            mas adiciona camera, preview local, grade de participantes e
+            controles de chamada em video.
+          </p>
+        </div>
+
+        <form id="join-form" class="join-panel">
+          <label class="field">
+            <span>Seu nome</span>
+            <input id="display-name" name="display-name" maxlength="40" placeholder="Igor" required />
+          </label>
+
+          <label class="field">
+            <span>Sala</span>
+            <input id="room-id" name="room-id" maxlength="40" placeholder="teste-video" required />
+          </label>
+
+          <button id="join-button" type="submit">Entrar com camera e microfone</button>
+          <p id="join-error" class="status-text error hidden"></p>
+          <p class="helper-text">
+            Em `localhost` a maioria dos navegadores permite camera e microfone
+            sem HTTPS. Fora disso, use HTTPS.
+          </p>
+        </form>
+      </section>
+
+      <section id="call-app" class="call-app hidden">
+        <div class="room-header">
+          <div>
+            <p class="eyebrow">Sala ativa</p>
+            <h2 id="room-title">Sala</h2>
+            <p id="connection-status" class="status-text">
+              Preparando camera, microfone e conexao...
+            </p>
+          </div>
+
+          <div class="header-actions">
+            <button id="copy-link-button" class="secondary-button" type="button">
+              Copiar convite
+            </button>
+            <button id="leave-button" class="danger-button" type="button">
+              Sair
+            </button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="video-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Ao vivo</p>
+                <h3>Participantes remotos</h3>
+              </div>
+              <span id="participant-count" class="count-badge">0</span>
+            </div>
+
+            <div id="remote-video-stage" class="remote-grid"></div>
+          </section>
+
+          <aside class="side-panel">
+            <article class="panel local-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Seu preview</p>
+                  <h3>Camera local</h3>
+                </div>
+              </div>
+
+              <div class="local-preview-shell">
+                <video id="local-video" class="local-video" autoplay muted playsinline></video>
+                <div id="local-video-placeholder" class="video-placeholder hidden">
+                  <strong>Camera pausada</strong>
+                  <span>Seu video local esta desligado.</span>
+                </div>
+              </div>
+
+              <div class="control-stack">
+                <button id="mute-button" class="primary-button" type="button">
+                  Mutar microfone
+                </button>
+                <button id="camera-button" class="secondary-button" type="button">
+                  Desligar camera
+                </button>
+                <div class="status-row">
+                  <p id="local-audio-status" class="status-chip">Microfone ativo</p>
+                  <p id="local-video-status" class="status-chip video">Camera ativa</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Participantes</p>
+                  <h3>Estado da sala</h3>
+                </div>
+              </div>
+
+              <ul id="participant-list" class="participant-list"></ul>
+
+              <div class="divider"></div>
+
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">Eventos</p>
+                  <h3>Log da chamada</h3>
+                </div>
+              </div>
+
+              <ul id="event-log" class="event-log"></ul>
+            </article>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

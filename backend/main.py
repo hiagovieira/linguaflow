@@ -82,6 +82,7 @@ def get_messages(user1: int, user2: int, db: Session = Depends(get_db)):
 
 
 connections = defaultdict(dict)
+call_connections = defaultdict(dict)
 
 
 def _connection_key(websocket: WebSocket) -> int:
@@ -102,6 +103,52 @@ def _unregister_connection(user_id: int, websocket: WebSocket) -> None:
 
 def _get_user_connections(user_id: int):
     return list(connections.get(user_id, {}).values())
+
+
+def _sanitize_call_room_id(raw_value: str) -> str:
+    return "".join(
+        char.lower()
+        for char in str(raw_value or "").strip()
+        if char.isalnum() or char in {"-", "_"}
+    )[:80]
+
+
+def _register_call_connection(room_id: str, user_id: int, websocket: WebSocket) -> None:
+    call_connections[room_id][user_id] = websocket
+
+
+def _unregister_call_connection(room_id: str, user_id: int, websocket: WebSocket) -> None:
+    room_connections = call_connections.get(room_id, {})
+
+    if room_connections.get(user_id) is websocket:
+        room_connections.pop(user_id, None)
+
+    if not room_connections:
+        call_connections.pop(room_id, None)
+
+
+def _get_call_connection(room_id: str, user_id: int) -> WebSocket | None:
+    return call_connections.get(room_id, {}).get(user_id)
+
+
+def _list_call_participants(room_id: str) -> list[int]:
+    return list(call_connections.get(room_id, {}).keys())
+
+
+async def _send_to_call_room(
+    room_id: str,
+    payload: dict,
+    *,
+    exclude_user_id: int | None = None
+) -> None:
+    for participant_id, websocket in list(call_connections.get(room_id, {}).items()):
+        if exclude_user_id is not None and participant_id == exclude_user_id:
+            continue
+
+        try:
+            await websocket.send_json(payload)
+        except Exception:
+            _unregister_call_connection(room_id, participant_id, websocket)
 
 
 async def _send_to_user(user_id: int, payload: dict) -> None:
@@ -141,7 +188,8 @@ async def ws(websocket: WebSocket, user_id: int):
             if data_type == "call":
                 await _send_to_user(target_user_id, {
                     "type": "call",
-                    "from": user_id
+                    "from": user_id,
+                    "room": data.get("room")
                 })
                 continue
 
@@ -149,7 +197,8 @@ async def ws(websocket: WebSocket, user_id: int):
                 await _send_to_user(target_user_id, {
                     "type": "call-response",
                     "from": user_id,
-                    "accepted": bool(data.get("accepted"))
+                    "accepted": bool(data.get("accepted")),
+                    "room": data.get("room")
                 })
                 continue
 
@@ -220,6 +269,94 @@ async def ws(websocket: WebSocket, user_id: int):
             mark_user_offline(user_id)
 
         await broadcast_status()
+
+
+@app.websocket("/ws/call/{room_id}/{user_id}")
+async def call_ws(websocket: WebSocket, room_id: str, user_id: int):
+    normalized_room_id = _sanitize_call_room_id(room_id)
+
+    if not normalized_room_id:
+        await websocket.close(code=1008)
+        return
+
+    await websocket.accept()
+    _register_call_connection(normalized_room_id, user_id, websocket)
+
+    existing_participants = [
+        participant_id
+        for participant_id in _list_call_participants(normalized_room_id)
+        if participant_id != user_id
+    ]
+
+    await websocket.send_json({
+        "type": "joined",
+        "room": normalized_room_id,
+        "self": {"id": user_id},
+        "participants": [{"id": participant_id} for participant_id in existing_participants]
+    })
+
+    await _send_to_call_room(
+        normalized_room_id,
+        {
+            "type": "peer-joined",
+            "participant": {"id": user_id}
+        },
+        exclude_user_id=user_id
+    )
+
+    try:
+        while True:
+            data = await websocket.receive_json()
+            data_type = data.get("type")
+
+            if data_type == "signal":
+                target_user_id = data.get("to")
+
+                if target_user_id is None:
+                    continue
+
+                try:
+                    target_user_id = int(target_user_id)
+                except (TypeError, ValueError):
+                    continue
+
+                target_websocket = _get_call_connection(normalized_room_id, target_user_id)
+
+                if target_websocket is None:
+                    await websocket.send_json({
+                        "type": "peer-unavailable",
+                        "peerId": target_user_id
+                    })
+                    continue
+
+                try:
+                    await target_websocket.send_json({
+                        "type": "signal",
+                        "from": user_id,
+                        "data": data.get("data") or {}
+                    })
+                except Exception:
+                    _unregister_call_connection(normalized_room_id, target_user_id, target_websocket)
+                    await websocket.send_json({
+                        "type": "peer-unavailable",
+                        "peerId": target_user_id
+                    })
+                continue
+
+            if data_type == "ping":
+                await websocket.send_json({"type": "pong"})
+    except Exception as error:
+        print("CALL DISCONNECTED:", user_id, normalized_room_id, error)
+    finally:
+        _unregister_call_connection(normalized_room_id, user_id, websocket)
+        await _send_to_call_room(
+            normalized_room_id,
+            {
+                "type": "peer-left",
+                "peerId": user_id
+            },
+            exclude_user_id=user_id
+        )
 
 
 @app.get("/")

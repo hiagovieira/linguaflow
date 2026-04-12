@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
-import { createChatSocket, getCallIceConfig, getMe, getUsers } from "../services/api"
+import { createCallSocket, getCallIceConfig, getMe, getUsers } from "../services/api"
 
 const DEFAULT_ICE_CONFIGURATION = {
   iceServers: [
@@ -62,6 +62,7 @@ function Call() {
   const targetUserId = Number(searchParams.get("user") || 0)
   const selfUserIdFromUrl = Number(searchParams.get("self") || 0)
   const mode = searchParams.get("mode") === "caller" ? "caller" : "callee"
+  const roomId = String(searchParams.get("room") || "").trim()
 
   const localVideoRef = useRef(null)
   const remoteVideoRef = useRef(null)
@@ -71,10 +72,8 @@ function Call() {
   const screenStreamRef = useRef(null)
   const remoteStreamRef = useRef(null)
   const pendingCandidatesRef = useRef([])
-  const peerReadyRef = useRef(false)
   const offerStartedRef = useRef(false)
   const callEndedRef = useRef(false)
-  const readyIntervalRef = useRef(null)
   const targetNameRef = useRef("Contato")
   const iceConfigurationRef = useRef(DEFAULT_ICE_CONFIGURATION)
 
@@ -94,13 +93,6 @@ function Call() {
   useEffect(() => {
     targetNameRef.current = targetName
   }, [targetName])
-
-  const clearReadyAnnouncements = useCallback(() => {
-    if (readyIntervalRef.current) {
-      window.clearInterval(readyIntervalRef.current)
-      readyIntervalRef.current = null
-    }
-  }, [])
 
   const sendSignal = useCallback(payload => {
     const socket = socketRef.current
@@ -129,32 +121,50 @@ function Call() {
     }
 
     const peer = new RTCPeerConnection(iceConfigurationRef.current || DEFAULT_ICE_CONFIGURATION)
+    const remoteStream = remoteStreamRef.current || new MediaStream()
+
+    remoteStreamRef.current = remoteStream
+    attachVideoStream(remoteVideoRef.current, remoteStream)
 
     peer.onicecandidate = event => {
       if (event.candidate) {
         sendSignal({
-          type: "candidate",
           candidate: event.candidate
         })
       }
     }
 
     peer.ontrack = event => {
-      const [remoteStream] = event.streams
+      if (event.streams?.[0]) {
+        event.streams[0].getTracks().forEach(track => {
+          const alreadyAttached = remoteStream
+            .getTracks()
+            .some(existingTrack => existingTrack.id === track.id)
 
-      if (remoteStream) {
-        remoteStreamRef.current = remoteStream
-        attachVideoStream(remoteVideoRef.current, remoteStream)
-        setRemoteConnected(true)
-        setStatus("Chamada conectada")
+          if (!alreadyAttached) {
+            remoteStream.addTrack(track)
+          }
+        })
+      } else if (event.track) {
+        const alreadyAttached = remoteStream
+          .getTracks()
+          .some(existingTrack => existingTrack.id === event.track.id)
+
+        if (!alreadyAttached) {
+          remoteStream.addTrack(event.track)
+        }
       }
+
+      attachVideoStream(remoteVideoRef.current, remoteStream)
+      setRemoteConnected(true)
+      setStatus("Chamada conectada")
     }
 
     peer.onconnectionstatechange = () => {
       const state = peer.connectionState
 
       if (state === "connected") {
-        clearReadyAnnouncements()
+        callEndedRef.current = false
         setRemoteConnected(true)
         setStatus("Chamada conectada")
       }
@@ -167,7 +177,7 @@ function Call() {
         setError("Falha na conexao da chamada.")
       }
 
-      if (state === "closed") {
+      if (state === "closed" || state === "failed") {
         setCallEnded(true)
       }
     }
@@ -189,33 +199,10 @@ function Call() {
 
     peerRef.current = peer
     return peer
-  }, [clearReadyAnnouncements, sendSignal])
-
-  const startReadyAnnouncements = useCallback(() => {
-    sendSignal({
-      type: "ready"
-    })
-
-    if (readyIntervalRef.current) {
-      return
-    }
-
-    readyIntervalRef.current = window.setInterval(() => {
-      const peerState = peerRef.current?.connectionState
-
-      if (callEndedRef.current || peerState === "connected") {
-        clearReadyAnnouncements()
-        return
-      }
-
-      sendSignal({
-        type: "ready"
-      })
-    }, 1200)
-  }, [clearReadyAnnouncements, sendSignal])
+  }, [sendSignal])
 
   const startOffer = useCallback(async () => {
-    if (offerStartedRef.current || !peerReadyRef.current) {
+    if (offerStartedRef.current || mode !== "caller") {
       return
     }
 
@@ -229,12 +216,14 @@ function Call() {
 
     try {
       const peer = getPeerConnection()
-      const offer = await peer.createOffer()
+      const offer = await peer.createOffer({
+        offerToReceiveAudio: true,
+        offerToReceiveVideo: true
+      })
       await peer.setLocalDescription(offer)
 
       sendSignal({
-        type: "offer",
-        sdp: offer
+        description: peer.localDescription
       })
 
       setStatus("Oferta enviada. Aguardando resposta...")
@@ -243,44 +232,38 @@ function Call() {
       offerStartedRef.current = false
       setError("Nao foi possivel iniciar a chamada.")
     }
-  }, [getPeerConnection, sendSignal])
+  }, [getPeerConnection, mode, sendSignal])
 
-  const handleOffer = useCallback(async offer => {
+  const handleDescription = useCallback(async descriptionPayload => {
     try {
       const peer = getPeerConnection()
+      const description = new RTCSessionDescription(descriptionPayload)
 
-      if (peer.signalingState !== "stable") {
+      if (description.type === "offer" && peer.signalingState !== "stable") {
         return
       }
 
-      await peer.setRemoteDescription(new RTCSessionDescription(offer))
+      await peer.setRemoteDescription(description)
       await flushPendingCandidates(peer)
-      const answer = await peer.createAnswer()
-      await peer.setLocalDescription(answer)
 
-      sendSignal({
-        type: "answer",
-        sdp: answer
-      })
+      if (description.type === "offer") {
+        const answer = await peer.createAnswer()
+        await peer.setLocalDescription(answer)
 
-      setStatus("Resposta enviada. Conectando...")
-    } catch (offerError) {
-      console.error("Handle offer error:", offerError)
-      setError("Nao foi possivel aceitar a chamada.")
+        sendSignal({
+          description: peer.localDescription
+        })
+
+        setStatus("Resposta enviada. Conectando...")
+        return
+      }
+
+      setStatus("Resposta recebida. Finalizando conexao...")
+    } catch (descriptionError) {
+      console.error("Handle description error:", descriptionError)
+      setError("Nao foi possivel negociar a chamada.")
     }
   }, [flushPendingCandidates, getPeerConnection, sendSignal])
-
-  const handleAnswer = useCallback(async answer => {
-    try {
-      const peer = getPeerConnection()
-      await peer.setRemoteDescription(new RTCSessionDescription(answer))
-      await flushPendingCandidates(peer)
-      setStatus("Resposta recebida. Finalizando conexao...")
-    } catch (answerError) {
-      console.error("Handle answer error:", answerError)
-      setError("Nao foi possivel finalizar a conexao.")
-    }
-  }, [flushPendingCandidates, getPeerConnection])
 
   const handleCandidate = useCallback(async candidate => {
     try {
@@ -298,13 +281,28 @@ function Call() {
     }
   }, [getPeerConnection])
 
+  const resetPeerConnection = useCallback(() => {
+    if (peerRef.current) {
+      peerRef.current.onicecandidate = null
+      peerRef.current.ontrack = null
+      peerRef.current.onconnectionstatechange = null
+      peerRef.current.close()
+      peerRef.current = null
+    }
+
+    remoteStreamRef.current = null
+    pendingCandidatesRef.current = []
+    offerStartedRef.current = false
+    attachVideoStream(remoteVideoRef.current, null)
+    setRemoteConnected(false)
+  }, [])
+
   const cleanupMedia = useCallback(notifyPeer => {
     if (notifyPeer && !callEndedRef.current) {
-      sendSignal({ type: "hangup" })
+      sendSignal({ hangup: true })
     }
 
     callEndedRef.current = true
-    clearReadyAnnouncements()
 
     if (screenStreamRef.current) {
       stopMediaStream(screenStreamRef.current)
@@ -316,13 +314,7 @@ function Call() {
       cameraStreamRef.current = null
     }
 
-    if (peerRef.current) {
-      peerRef.current.onicecandidate = null
-      peerRef.current.ontrack = null
-      peerRef.current.onconnectionstatechange = null
-      peerRef.current.close()
-      peerRef.current = null
-    }
+    resetPeerConnection()
 
     if (socketRef.current) {
       socketRef.current.onopen = null
@@ -334,12 +326,8 @@ function Call() {
     }
 
     attachVideoStream(localVideoRef.current, null)
-    attachVideoStream(remoteVideoRef.current, null)
-    remoteStreamRef.current = null
-    pendingCandidatesRef.current = []
     setSharingScreen(false)
-    setRemoteConnected(false)
-  }, [clearReadyAnnouncements, sendSignal])
+  }, [resetPeerConnection, sendSignal])
 
   const handleWindowUnload = useCallback(() => {
     cleanupMedia(true)
@@ -419,17 +407,15 @@ function Call() {
       return undefined
     }
 
-    if (!currentUserId || !targetUserId) {
+    if (!currentUserId || !targetUserId || !roomId) {
       setError("Nao foi possivel iniciar a chamada.")
       setStatus("Dados insuficientes para abrir a chamada.")
       return undefined
     }
 
     callEndedRef.current = false
-    peerReadyRef.current = false
     offerStartedRef.current = false
     pendingCandidatesRef.current = []
-    clearReadyAnnouncements()
     setCallEnded(false)
     setRemoteConnected(false)
 
@@ -475,19 +461,68 @@ function Call() {
           iceConfigurationRef.current = DEFAULT_ICE_CONFIGURATION
         }
 
-        const socket = createChatSocket(currentUserId)
+        const socket = createCallSocket(roomId, currentUserId)
         socketRef.current = socket
 
         socket.onopen = () => {
-          startReadyAnnouncements()
-
           if (mode === "caller") {
-            setStatus("Chamando a outra pessoa...")
+            setStatus("Conectado a sala. Aguardando a outra pessoa entrar...")
+            return
           }
+
+          setStatus("Conectado a sala. Aguardando a oferta...")
         }
 
         socket.onmessage = async event => {
           const payload = JSON.parse(event.data)
+          const participants = Array.isArray(payload.participants) ? payload.participants : []
+
+          if (payload.type === "joined") {
+            const targetAlreadyInRoom = participants.some(
+              participant => Number(participant?.id) === targetUserId
+            )
+
+            if (targetAlreadyInRoom) {
+              setStatus(`Conectando com ${targetNameRef.current}...`)
+
+              if (mode === "caller") {
+                await startOffer()
+              }
+            } else {
+              setStatus(
+                mode === "caller"
+                  ? "Aguardando a outra pessoa entrar..."
+                  : "Entrou na sala. Aguardando o chamador..."
+              )
+            }
+            return
+          }
+
+          if (payload.type === "peer-joined" && Number(payload.participant?.id) === targetUserId) {
+            setStatus(`Conectando com ${targetNameRef.current}...`)
+
+            if (mode === "caller") {
+              await startOffer()
+            }
+            return
+          }
+
+          if (payload.type === "peer-left" && Number(payload.peerId) === targetUserId) {
+            setStatus("A outra pessoa saiu da chamada.")
+            setCallEnded(true)
+            callEndedRef.current = true
+            cleanupMedia(false)
+            return
+          }
+
+          if (payload.type === "peer-unavailable" && Number(payload.peerId) === targetUserId) {
+            offerStartedRef.current = false
+            setStatus("A outra pessoa nao esta mais disponivel.")
+            setCallEnded(true)
+            callEndedRef.current = true
+            cleanupMedia(false)
+            return
+          }
 
           if (payload.type !== "signal" || Number(payload.from) !== targetUserId) {
             return
@@ -495,35 +530,20 @@ function Call() {
 
           const signal = payload.data || {}
 
-          if (signal.type === "ready") {
-            peerReadyRef.current = true
-            setStatus(`Conectando com ${targetNameRef.current}...`)
-
-            if (mode === "caller") {
-              await startOffer()
-            }
-
+          if (signal.description) {
+            await handleDescription(signal.description)
             return
           }
 
-          if (signal.type === "offer") {
-            await handleOffer(signal.sdp)
-            return
-          }
-
-          if (signal.type === "answer") {
-            await handleAnswer(signal.sdp)
-            return
-          }
-
-          if (signal.type === "candidate") {
+          if (signal.candidate) {
             await handleCandidate(signal.candidate)
             return
           }
 
-          if (signal.type === "hangup") {
+          if (signal.hangup) {
             setStatus("A outra pessoa encerrou a chamada.")
             setCallEnded(true)
+            callEndedRef.current = true
             cleanupMedia(false)
           }
         }
@@ -534,7 +554,6 @@ function Call() {
         }
 
         socket.onclose = () => {
-          clearReadyAnnouncements()
           socketRef.current = null
         }
       } catch (startError) {
@@ -555,16 +574,14 @@ function Call() {
     }
   }, [
     cleanupMedia,
-    clearReadyAnnouncements,
     currentUserId,
     currentUserReady,
-    handleAnswer,
     handleCandidate,
-    handleOffer,
+    handleDescription,
     handleWindowUnload,
     mode,
+    roomId,
     startOffer,
-    startReadyAnnouncements,
     targetUserId
   ])
 
