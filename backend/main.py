@@ -5,13 +5,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
+import grammar
 from admin_schedule import router as admin_schedule_router
+from ai_routes import router as ai_router
+from auth import decode_token
 from cards import router as cards_router
 from dashboard import router as dashboard_router
 from database import Base, SessionLocal, engine, get_db
 from decks import router as decks_router
+from deps import get_current_user
 from game import router as game_router
-from models import Card, Deck, Message, StudySession, User, Video
+from models import Message, User
 from presence import (
     get_online_user_ids,
     mark_user_offline,
@@ -19,12 +23,12 @@ from presence import (
     router as presence_router,
 )
 from progress_routes import router as progress_router
-from rtc import router as rtc_router
 from review import router as review_router
+from rtc import router as rtc_router
 from schema import ensure_schema
 from stats import router as stats_router
 from users import router as users_router
-import grammar
+from videos import router as videos_router
 
 print("MAIN LOADED")
 
@@ -42,6 +46,7 @@ app.add_middleware(
 )
 
 app.include_router(admin_schedule_router)
+app.include_router(ai_router)
 app.include_router(cards_router)
 app.include_router(decks_router)
 app.include_router(dashboard_router)
@@ -52,18 +57,22 @@ app.include_router(rtc_router)
 app.include_router(stats_router)
 app.include_router(progress_router)
 app.include_router(users_router)
+app.include_router(videos_router)
 app.include_router(grammar.router)
 
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 
-@app.get("/users")
-def get_users(db: Session = Depends(get_db)):
-    return db.query(User).all()
-
-
 @app.get("/messages/{user1}/{user2}")
-def get_messages(user1: int, user2: int, db: Session = Depends(get_db)):
+def get_messages(
+    user1: int,
+    user2: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    if current_user.id not in {user1, user2}:
+        return []
+
     messages = db.query(Message).filter(
         ((Message.sender_id == user1) & (Message.receiver_id == user2)) |
         ((Message.sender_id == user2) & (Message.receiver_id == user1))
@@ -111,6 +120,36 @@ def _sanitize_call_room_id(raw_value: str) -> str:
         for char in str(raw_value or "").strip()
         if char.isalnum() or char in {"-", "_"}
     )[:80]
+
+
+def _authenticate_websocket_user(websocket: WebSocket, expected_user_id: int) -> User | None:
+    token = str(websocket.query_params.get("token") or "").strip()
+
+    if not token:
+        return None
+
+    try:
+        payload = decode_token(token)
+    except Exception:
+        return None
+
+    username = payload.get("sub")
+
+    if not username:
+        return None
+
+    db = SessionLocal()
+
+    try:
+        user = db.query(User).filter(User.username == username).first()
+
+        if not user or user.id != expected_user_id:
+            return None
+
+        db.expunge(user)
+        return user
+    finally:
+        db.close()
 
 
 def _register_call_connection(room_id: str, user_id: int, websocket: WebSocket) -> None:
@@ -171,6 +210,12 @@ async def broadcast_status():
 
 @app.websocket("/ws/{user_id}")
 async def ws(websocket: WebSocket, user_id: int):
+    authenticated_user = _authenticate_websocket_user(websocket, user_id)
+
+    if not authenticated_user:
+        await websocket.close(code=1008)
+        return
+
     await websocket.accept()
     _register_connection(user_id, websocket)
     mark_user_online(user_id)
@@ -221,7 +266,10 @@ async def ws(websocket: WebSocket, user_id: int):
                 db = SessionLocal()
                 message_id = data.get("message_id")
 
-                message = db.query(Message).filter(Message.id == message_id).first()
+                message = db.query(Message).filter(
+                    Message.id == message_id,
+                    Message.receiver_id == user_id
+                ).first()
 
                 if message:
                     message.seen = True
@@ -235,7 +283,15 @@ async def ws(websocket: WebSocket, user_id: int):
                 db.close()
                 continue
 
+            if target_user_id is None or not str(message_text or "").strip():
+                continue
+
             db = SessionLocal()
+            target_user = db.query(User).filter(User.id == target_user_id).first()
+
+            if not target_user:
+                db.close()
+                continue
 
             new_message = Message(
                 sender_id=user_id,
@@ -273,6 +329,12 @@ async def ws(websocket: WebSocket, user_id: int):
 
 @app.websocket("/ws/call/{room_id}/{user_id}")
 async def call_ws(websocket: WebSocket, room_id: str, user_id: int):
+    authenticated_user = _authenticate_websocket_user(websocket, user_id)
+
+    if not authenticated_user:
+        await websocket.close(code=1008)
+        return
+
     normalized_room_id = _sanitize_call_room_id(room_id)
 
     if not normalized_room_id:

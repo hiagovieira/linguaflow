@@ -24,7 +24,7 @@ function StudyCards() {
   useEffect(() => {
     async function load() {
       try {
-        const data = await getCards(deckId)
+        const data = await getCards(deckId, { dueOnly: true })
         const list = data?.cards || data || []
         setCards(list)
       } catch (err) {

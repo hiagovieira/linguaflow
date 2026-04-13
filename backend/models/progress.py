@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, ForeignKey
+from sqlalchemy import Column, ForeignKey, Integer, Text
 from database import Base
 
 class UserProgress(Base):
@@ -8,3 +8,4 @@ class UserProgress(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
     activity_id = Column(Integer)
     current_index = Column(Integer)
+    data = Column(Text, nullable=True)

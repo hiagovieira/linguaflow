@@ -1,4 +1,6 @@
-from sqlalchemy import Column, Integer, ForeignKey
+from datetime import datetime
+
+from sqlalchemy import Column, DateTime, ForeignKey, Integer
 from database import Base
 
 class Review(Base):
@@ -9,3 +11,4 @@ class Review(Base):
     card_id = Column(Integer, ForeignKey("cards.id"))
     interval = Column(Integer)
     quality = Column(Integer)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False, index=True)

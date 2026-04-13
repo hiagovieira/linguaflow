@@ -18,6 +18,22 @@ function shouldIgnoreExplicitUrl(url) {
   return url.startsWith("http://") || url.startsWith("ws://")
 }
 
+function resolveConfiguredUrl(template, type = "http") {
+  if (!template || typeof window === "undefined") {
+    return template
+  }
+
+  const { protocol, hostname, host } = window.location
+  const wsProtocol = getWebSocketProtocol(protocol)
+
+  return template
+    .replace(/\{hostname\}/gi, hostname)
+    .replace(/\{host\}/gi, host)
+    .replace(/\{protocol\}/gi, protocol)
+    .replace(/\{wsProtocol\}/gi, wsProtocol)
+    .replace(/\{type\}/gi, type)
+}
+
 function inferApiBase() {
   if (typeof window === "undefined") {
     return ""
@@ -47,8 +63,14 @@ function inferWebSocketBase() {
   return `${wsProtocol}//${host}`
 }
 
-const RAW_EXPLICIT_API = (process.env.REACT_APP_API || "").replace(/\/$/, "")
-const RAW_EXPLICIT_WS_API = (process.env.REACT_APP_WS || "").replace(/\/$/, "")
+const RAW_EXPLICIT_API = resolveConfiguredUrl(
+  (process.env.REACT_APP_API || "").replace(/\/$/, ""),
+  "http"
+)
+const RAW_EXPLICIT_WS_API = resolveConfiguredUrl(
+  (process.env.REACT_APP_WS || "").replace(/\/$/, ""),
+  "ws"
+)
 const EXPLICIT_API = shouldIgnoreExplicitUrl(RAW_EXPLICIT_API) ? "" : RAW_EXPLICIT_API
 const EXPLICIT_WS_API = shouldIgnoreExplicitUrl(RAW_EXPLICIT_WS_API) ? "" : RAW_EXPLICIT_WS_API
 const API = (EXPLICIT_API || inferApiBase() || "").replace(/\/$/, "")
@@ -130,9 +152,20 @@ export function getUploadUrl(filename, cacheBust = false) {
   return buildApiUrl(`/uploads/${filename}${timestamp}`)
 }
 
+function appendSocketToken(url) {
+  const token = localStorage.getItem("token")
+
+  if (!token) {
+    return url
+  }
+
+  const separator = url.includes("?") ? "&" : "?"
+  return `${url}${separator}token=${encodeURIComponent(token)}`
+}
+
 export function createChatSocket(userId) {
   if (EXPLICIT_WS_API) {
-    return new WebSocket(`${EXPLICIT_WS_API}/ws/${userId}`)
+    return new WebSocket(appendSocketToken(`${EXPLICIT_WS_API}/ws/${userId}`))
   }
 
   if (typeof window !== "undefined") {
@@ -140,16 +173,16 @@ export function createChatSocket(userId) {
 
     if (!localHosts.has(window.location.hostname)) {
       const protocol = window.location.protocol === "https:" ? "wss:" : "ws:"
-      return new WebSocket(`${protocol}//${window.location.host}/ws/${userId}`)
+      return new WebSocket(appendSocketToken(`${protocol}//${window.location.host}/ws/${userId}`))
     }
   }
 
-  return new WebSocket(buildWebSocketUrl(`/ws/${userId}`))
+  return new WebSocket(appendSocketToken(buildWebSocketUrl(`/ws/${userId}`)))
 }
 
 export function createCallSocket(roomId, userId) {
   const encodedRoomId = encodeURIComponent(roomId)
-  return new WebSocket(buildWebSocketUrl(`/ws/call/${encodedRoomId}/${userId}`))
+  return new WebSocket(appendSocketToken(buildWebSocketUrl(`/ws/call/${encodedRoomId}/${userId}`)))
 }
 
 export function getUserFromToken() {
@@ -297,8 +330,9 @@ export async function deleteDeck(id) {
   })
 }
 
-export async function getCards(deckId) {
-  return apiGet(`/cards/${deckId}`)
+export async function getCards(deckId, options = {}) {
+  const query = options.dueOnly ? "?due_only=true" : ""
+  return apiGet(`/cards/${deckId}${query}`)
 }
 
 export async function createCard(data) {
@@ -364,17 +398,16 @@ export async function saveGrammarProgress(payload) {
 }
 
 export async function getVideos() {
-  return apiGet("/videos", { auth: false })
+  return apiGet("/videos")
 }
 
 export async function createVideo(payload) {
-  return apiPost("/videos", payload, { auth: false })
+  return apiPost("/videos", payload)
 }
 
 export async function deleteVideo(id) {
   return apiFetch(`/videos/${id}`, {
-    method: "DELETE",
-    auth: false
+    method: "DELETE"
   })
 }
 
